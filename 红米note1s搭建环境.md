@@ -14,6 +14,8 @@ android_usb驱动(容易安装)
 adb shell
 >> su
 
+红米note1s MTP 驱动
+
 linux下必须知道的11个网络命令，http://www.jb51.net/LINUXjishu/141567.html
 
 busybox route add default gw 192.168.42.35  本机地址192.168.42.129
@@ -32,8 +34,15 @@ iptables -P FORWARD ACCEPT
 iptables -P OUTPUT ACCEPT
 iptables -t nat -A POSTROUTING -s 192.168.43.0/24  -o rndis0 -j MASQUERADE
 iptables -t nat -A POSTROUTING -s 192.168.42.0/24  -o wlan0  -j MASQUERADE
+iptables -t nat -A POSTROUTING -s 192.168.0.0/24  -o wlan0  -j MASQUERADE
 Linux实现路由转发功能开发总结：http://blog.csdn.net/linczone/article/details/45916405
 X-Router PC端路由转发软件
 
 busybox route add 192.168.42.0 netmask 255.255.255.0 gw 192.168.42.35
 busybox route add 192.168.43.0 netmask 255.255.255.0 gw 192.168.43.1
+
+linux route命令详解:https://www.cnblogs.com/snake-hand/p/3143041.html
+busbox route add/del -net/-host x.x.x.x netmask x.x.x.x dw/dev x.x.x.x/rdnis0
+[root@linux ~]# route [-nee]
+[root@linux ~]# route add [-net|-host] [网域或主机] netmask [mask] [gw|dev]
+[root@linux ~]# route del [-net|-host] [网域或主机] netmask [mask] [gw|dev]
