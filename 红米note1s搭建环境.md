@@ -17,3 +17,23 @@ adb shell
 linux下必须知道的11个网络命令，http://www.jb51.net/LINUXjishu/141567.html
 
 busybox route add default gw 192.168.42.35  本机地址192.168.42.129
+
+192.168.0.1      (pc gameway)
+192.168.0.5      (本地连接)
+192.168.42.35    (新建连接6)
+192.168.42.129   (hm note 1s rndis0)
+192.168.43.1     (hm note 1s wlan0)
+192.168.43.23    (hm note 4x)
+
+echo 1 > /proc/sys/net/ipv4/ip_forward   #启动内核转发功能，详见linux内核源码目录下Documentation/networking/ip-sysctl.txt。
+iptables -F
+iptables -P INPUT ACCEPT
+iptables -P FORWARD ACCEPT
+iptables -P OUTPUT ACCEPT
+iptables -t nat -A POSTROUTING -s 192.168.43.0/24  -o rndis0 -j MASQUERADE
+iptables -t nat -A POSTROUTING -s 192.168.42.0/24  -o wlan0  -j MASQUERADE
+Linux实现路由转发功能开发总结：http://blog.csdn.net/linczone/article/details/45916405
+X-Router PC端路由转发软件
+
+buxybox route add 192.168.42.0 netmask 255.255.255.0 gw 192.168.42.35
+buxybox route add 192.168.43.0 netmask 255.255.255.0 gw 192.168.43.1
