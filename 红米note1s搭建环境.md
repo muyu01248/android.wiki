@@ -46,3 +46,13 @@ busbox route add/del -net/-host x.x.x.x netmask x.x.x.x dw/dev x.x.x.x/rdnis0
 [root@linux ~]# route [-nee]
 [root@linux ~]# route add [-net|-host] [网域或主机] netmask [mask] [gw|dev]
 [root@linux ~]# route del [-net|-host] [网域或主机] netmask [mask] [gw|dev]
+
+system/etc/install-recovery.sh
+
+# mount -o rw,remount /system
+Once you are done making changes, remount to ro (read-only):
+# mount -o ro,remount /system
+
+adb insecure
+adbToggle
+
