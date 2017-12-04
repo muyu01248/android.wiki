@@ -47,12 +47,17 @@ busbox route add/del -net/-host x.x.x.x netmask x.x.x.x dw/dev x.x.x.x/rdnis0
 [root@linux ~]# route add [-net|-host] [网域或主机] netmask [mask] [gw|dev]
 [root@linux ~]# route del [-net|-host] [网域或主机] netmask [mask] [gw|dev]
 
-system/etc/install-recovery.sh
+拷贝文件到/system目录
+busybox chmod /data 777 -R
+
+adb push install-recovery.sh /data
 
 # mount -o rw,remount /system
 Once you are done making changes, remount to ro (read-only):
 # mount -o ro,remount /system
 
+cat /data/install-recovery.sh > /system/etc/install-recovery.sh
+输助工具
 adb insecure
 adbToggle
-
+蓝灯
