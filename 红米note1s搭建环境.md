@@ -68,3 +68,16 @@ http://www.jianshu.com/p/64c10f79d8fe
 
 远程控制
 total control
+
+1.USB连接类型:tether tether服务
+2.client - adb(server) - adbd - services
+3.{
+    adb tcpip 5555
+
+    adb kill-server
+    task kill /f /im adb.exe
+
+    stop adbd
+    setprop service.adb.tcp.port 5555
+    start adbd
+}
