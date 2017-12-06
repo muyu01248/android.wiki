@@ -61,3 +61,10 @@ cat /data/install-recovery.sh > /system/etc/install-recovery.sh
 adb insecure
 adbToggle
 蓝灯
+
+chrome 查看布局
+stetho & chrome desktop
+http://www.jianshu.com/p/64c10f79d8fe
+
+远程控制
+total control
