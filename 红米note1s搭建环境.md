@@ -81,3 +81,5 @@ total control
     setprop service.adb.tcp.port 5555
     start adbd
 }
+
+iptables超全详细http://www.linuxidc.com/Linux/2016-09/134832.htm
