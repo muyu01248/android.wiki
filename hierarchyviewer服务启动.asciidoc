@@ -1,0 +1,41 @@
+adb pull /system/framework  .\system\framework
+
+echo $BOOTCLASSPATH > /data/bootclasspath.txt
+adb pull /data/bootclasspath.txt
+
+//修改 framework/base/service/java/com/service/wm/WindowManageService.smali
+//.method private isSystemSecure()Z
+
+java -jar .\baksmali-2.0.3.jar -a 19 -x .\system\framework\services.odex -d .\system\framework
+
+java -jar .\smali-2.0.3.jar ./out -o classes.dex
+
+zip.exe services_hacked.jar ./classes.dex
+
+adb push ./services_hacked.jar /data/local/tmp
+adb push ./dexopt-wrapper /data/local/tmp
+
+adb shell
+chmod 777 /data/local/tmp/dexopt-wrapper
+
+mount -o rw,remount /system
+
+cd /data/local/tmp
+./dexopt-wrapper ./services_hacked.jar ./services_hacked.odex /system/framework/core.jar:/system/framework/conscrypt.jar:/system/framework/okhttp.jar:/system/framework/core-junit.jar:/system/framework/bouncycastle.jar:/system/framework/ext.jar:/system/framework/framework.jar:/system/framework/framework2.jar:/system/framework/telephony-common.jar:/system/framework/voip-common.jar:/system/framework/mms-common.jar:/system/framework/android.policy.jar:/system/framework/apache-xml.jar:/system/framework/webviewchromium.jar:/system/framework/immr_framework.jar:/system/framework/qcmediaplayer.jar:/system/framework/WfdCommon.jar:/system/framework/oem-services.jar:/system/framework/qcom.fmradio.jar:/system/framework/org.codeaurora.Performance.jar:/system/framework/vcard.jar:/data/app/com.miui.core-1.apk:/data/app/com.miui.core-2.apk:/system/app/miui.apk:/data/app/com.miui.system-1.apk:/data/app/com.miui.system-2.apk:/system/app/miuisystem.apk
+
+busybox dd if=/system/framework/services.odex of=/data/local/tmp/services_hacked.odex bs=1 count=20 skip=52 seek=52 conv=notrunc
+#if = input file
+#of = output file
+#bs = block size (1 byte)
+#count = number of blocks
+#skip = input file offset
+#seek = output file offset
+#conv=notrunc – don’t truncate the output file.
+
+dd if=/data/local/tmp/services_hacked.odex of=/system/framework/services.odex
+
+adb shell service call window 1 i32 4939
+
+adb shell service call window 3
+
+adb shell service call window 1 i32 4939
